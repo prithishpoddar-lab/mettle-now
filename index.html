@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mettle - Connect Your Office</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: DEVELOPER INTRO -->
+    <section id="dev-intro" class="screen active">
+        <div class="card center-content">
+            <span class="badge">Platform Architecture</span>
+            <h1>Designed & Developed by</h1>
+            <p class="dev-tagline">Engineering high-performance enterprise systems for modern service sectors.</p>
+            <button class="btn primary" onclick="goToScreen('dev-photo')">Next</button>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: DEVELOPER PHOTO -->
+    <section id="dev-photo" class="screen">
+        <div class="card center-content">
+            <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400" alt="Developer Dummy">
+            </div>
+            <h2>Lead Architect & Founder</h2>
+            <p>Building the infrastructure for seamless workplace coordination.</p>
+            <div class="btn-group">
+                <button class="btn secondary" onclick="goToScreen('dev-intro')">Back</button>
+                <button class="btn primary" onclick="goToScreen('login-screen')">Go Mettle</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: AUTHENTICATION / SIGN-UP -->
+    <section id="login-screen" class="screen">
+        <div class="card">
+            <h2>Mettle Access</h2>
+            <p id="authModeText">Sign in to your local workspace account.</p>
+            
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="input-group" id="nameGroup" style="display:none;">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Alex Turner">
+                </div>
+                <div class="input-group" id="roleGroup" style="display:none;">
+                    <label>Office Role</label>
+                    <select id="regRole">
+                        <option value="employee">Regular Employee</option>
+                        <option value="manager">Head Manager / Office Head</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Email or Mobile Number</label>
+                    <input type="text" id="userInput" placeholder="name@company.com or +123" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="userPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn primary full-width" id="authSubmitBtn">Sign In</button>
+            </form>
+            
+            <p class="switch-auth-text" style="margin-top: 15px; text-align: center; font-size: 13px;">
+                <span id="switchToggleText">New to this device?</span> 
+                <a href="#" onclick="toggleAuthMode(event)" id="switchToggleLink" style="color: var(--accent-brown); font-weight: 600;">Create Account</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: MAIN APP CONTAINER -->
+    <div id="main-app" class="screen">
+        <header class="app-header">
+            <div class="brand">METTLE</div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div class="user-pill" id="displayUser">User</div>
+                <button class="btn secondary" style="padding: 4px 10px; font-size: 11px;" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <main class="app-content">
+            
+            <!-- PAGE 1: TODAY -->
+            <div id="page-today" class="tab-content active">
+                <div class="welcome-banner">
+                    <h2 id="greetingText">Good Morning, Alex</h2>
+                    <p id="dateText">Tuesday, August 18, 2026</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <h3><i class="fa-solid fa-list-check"></i> To-Do List</h3>
+                        <div class="todo-input-row">
+                            <input type="text" id="todoInput" placeholder="Add a new task...">
+                            <button onclick="addTodo()"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <ul id="todoList" class="clean-list"></ul>
+                    </div>
+
+                    <div class="panel">
+                        <h3><i class="fa-solid fa-bolt"></i> Industry Pulse</h3>
+                        <div class="news-item">
+                            <h4>Service Sector Productivity Up 4.2%</h4>
+                            <p>Global remote-office frameworks drive cross-functional workflow efficiency.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel full-width">
+                        <h3><i class="fa-solid fa-calendar-days"></i> Weekly Agenda & Deadlines</h3>
+                        <div class="calendar-grid" id="weeklyCalendar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: DIRECT MESSAGES -->
+            <div id="page-dms" class="tab-content">
+                <div class="chat-layout">
+                    <div class="chat-sidebar">
+                        <h3>Direct Messages</h3>
+                        <div class="contact-list">
+                            <div class="contact active" onclick="switchChat('Sarah Jenkins (Head Manager)')">
+                                <span class="status-dot"></span> Sarah Jenkins (Head Manager)
+                            </div>
+                            <div class="contact" onclick="switchChat('Marcus Vance (Operations)')">
+                                <span class="status-dot"></span> Marcus Vance (Operations)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-main">
+                        <div class="chat-header" id="activeChatTitle">Chat with Sarah Jenkins</div>
+                        <div class="chat-messages" id="chatMessages"></div>
+                        <div class="chat-input-bar">
+                            <label for="fileAttachment" class="file-attach-btn"><i class="fa-solid fa-paperclip"></i></label>
+                            <input type="file" id="fileAttachment" style="display:none" onchange="attachFile(event)">
+                            <input type="text" id="chatInputText" placeholder="Type a message...">
+                            <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: GROUPS & TASK ALLOTMENT -->
+            <div id="page-groups" class="tab-content">
+                <div class="groups-layout">
+                    <div class="panel">
+                        <h3><i class="fa-solid fa-users-rectangle"></i> Office Channels</h3>
+                        <div class="group-card">
+                            <strong>Executive Board</strong>
+                            <p>Manager-level sync & strategy.</p>
+                            <span class="tag">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="panel" id="managerTaskPanel">
+                        <h3><i class="fa-solid fa-circle-nodes"></i> Manager Task Allotment</h3>
+                        <form onsubmit="allocateTask(event)" class="task-form">
+                            <div class="input-group">
+                                <label>Task Title</label>
+                                <input type="text" id="taskTitle" placeholder="e.g., Compliance Audit" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Assign To Employee</label>
+                                <select id="taskAssignee">
+                                    <option>Marcus Vance</option>
+                                    <option>Elena Rostova</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Deadline</label>
+                                <input type="date" id="taskDeadline" required>
+                            </div>
+                            <button type="submit" class="btn primary">Deploy Task</button>
+                        </form>
+                    </div>
+
+                    <div class="panel full-width">
+                        <h3>Allotted Tasks Status</h3>
+                        <table class="mettle-table">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Assigned To</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="taskTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: INSIGHTS -->
+            <div id="page-analytics" class="tab-content">
+                <div class="analytics-container">
+                    <div class="panel">
+                        <h3><i class="fa-solid fa-chart-line"></i> Workspace Metrics</h3>
+                        <div class="metric-row">
+                            <div class="metric-box">
+                                <h4>94.2%</h4>
+                                <p>Completion Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <nav class="app-nav">
+            <button class="nav-btn active" onclick="switchTab('today', this)"><i class="fa-solid fa-house"></i><span>Today</span></button>
+            <button class="nav-btn" onclick="switchTab('dms', this)"><i class="fa-solid fa-comments"></i><span>Messages</span></button>
+            <button class="nav-btn" onclick="switchTab('groups', this)"><i class="fa-solid fa-user-group"></i><span>Groups</span></button>
+            <button class="nav-btn" onclick="switchTab('analytics', this)"><i class="fa-solid fa-chart-pie"></i><span>Insights</span></button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
